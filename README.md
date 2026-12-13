@@ -116,9 +116,7 @@ import {
 
 For an input vector \(A\), a NEWS transformation produces an output vector \(Z\):
 
-\[
-Z = MA \pmod m,
-\]
+Z = MA (mod m)
 
 where \(M\) represents the selected directional transformation and \(m\) is the modulus.
 
@@ -128,44 +126,37 @@ The implementation calculates the transformation through compact recurrence rela
 
 Consider a four-component input:
 
-\[
-A = (A_1,A_2,A_3,A_4)^T.
-\]
+A = (A₁, A₂, A₃, A₄)ᵀ
 
 For North, begin with
 
-\[
-z_0=A_1+A_2+A_3+A_4
-\]
+z₀ = A₁ + A₂ + A₃ + A₄
+
+A₀ = 0
 
 and use
 
-\[
-z_k=-A_k+z_{k-1}-A_{k-1}.
-\]
+zₖ = −Aₖ + zₖ₋₁ − Aₖ₋₁
 
 Expanding the recurrence gives
 
-\[
-\begin{aligned}
-z_1 &= A_2+A_3+A_4,\\
-z_2 &= -A_1+A_3+A_4,\\
-z_3 &= -A_1-A_2+A_4,\\
-z_4 &= -A_1-A_2-A_3.
-\end{aligned}
-\]
+z₁ = A₂ + A₃ + A₄
+
+z₂ = −A₁ + A₃ + A₄
+
+z₃ = −A₁ − A₂ + A₄
+
+z₄ = −A₁ − A₂ − A₃
 
 Collecting the coefficients gives the equivalent matrix:
 
-\[
-N_4=
-\begin{pmatrix}
-0&1&1&1\\
--1&0&1&1\\
--1&-1&0&1\\
--1&-1&-1&0
-\end{pmatrix}.
-\]
+N₄ =
+
+| 0  | 1  | 1  | 1 |
+|----|----|----|---|
+| −1 | 0  | 1  | 1 |
+| −1 | −1 | 0  | 1 |
+| −1 | −1 | −1 | 0 |
 
 The recurrence and matrix multiplication therefore describe the same transformation. The recurrence implementation does not need to construct and multiply the full matrix for each operation.
 
@@ -233,31 +224,17 @@ E=-N.
 
 Their entries are given by
 
-\[
-N_{\mu\nu}=
-\begin{cases}
-1,&\mu<\nu,\\
-0,&\mu=\nu,\\
--1,&\mu>\nu,
-\end{cases}
-\qquad
-E_{\mu\nu}=
-\begin{cases}
--1,&\mu<\nu,\\
-0,&\mu=\nu,\\
-1,&\mu>\nu.
-\end{cases}
-\]
+| Condition | N(μ, ν) | E(μ, ν) |
+|:---:|:---:|:---:|
+| μ < ν | 1 | -1 |
+| μ = ν | 0 | 0 |
+| μ > ν | -1 | 1 |
 
 For even dimensions, the directional inverse relationships are:
 
-\[
-N^{-1}=S,\qquad S^{-1}=N,
-\]
+N⁻¹ = S, S⁻¹ = N
 
-\[
-E^{-1}=W,\qquad W^{-1}=E.
-\]
+E⁻¹ = W, W⁻¹ = E
 
 The corresponding unmodified odd-dimensional skew-symmetric matrices are singular. The package addresses odd dimensions through the correction mechanism described in the next section.
 
@@ -367,7 +344,7 @@ The `DiffusionModes` export provides six modes. Each mode receives an existing f
 ### Constructor
 
 ```js
-constructor(diffusionInstance, modulus = 256, palestineIndex = 0)
+constructor(diffusionInstance, modulus = 256, pif = "s", palestineIndex = 0)
 ```
 
 The `diffusionInstance` is an instance of a forward diffusion class. A mode applies that supplied transformation to successive blocks; it does not define a new directional recurrence.

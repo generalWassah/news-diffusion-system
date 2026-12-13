@@ -2,7 +2,7 @@ import { NewsBase } from "../newsbase.js";
 
 class OutwardMode extends NewsBase {
 
-  constructor(diffusionInstance, modulus = 256, palestineIndex = 0) {
+  constructor(diffusionInstance, modulus = 256, pif = "s", palestineIndex = 0) {
     if (!diffusionInstance || typeof diffusionInstance.diffuse !== "function") {
       throw new Error("Invalid diffusion instance");
     }
@@ -11,15 +11,21 @@ class OutwardMode extends NewsBase {
       throw new Error("Invalid modulus");
     }
 
-    super(modulus, palestineIndex);
+    super(modulus, pif, palestineIndex);
     this.diffusion = diffusionInstance;
     this.palestineIndex = palestineIndex;
     this.mod = modulus;
+    this.pif = pif;
   }
   
-  setModulo(mod) {
+  setModulo(mod=256) {
     this.mod = mod;
     this.diffusion.setModulo(mod);
+  }
+  
+  setPIF(pif="s") {
+    this.pif = pif;
+    this.diffusion.setPIF(pif);
   }
   
   setPalestineIndex(palestineIndex = 0){
@@ -85,7 +91,7 @@ class OutwardMode extends NewsBase {
 /* *** *** *** *** *** *** *** */
 class InwardMode extends NewsBase {
 
-  constructor(diffusionInstance, modulus = 256, palestineIndex = 0) {
+  constructor(diffusionInstance, modulus = 256, pif = "s", palestineIndex = 0) {
     if (!diffusionInstance || typeof diffusionInstance.diffuse !== "function") {
       throw new Error("Invalid diffusion instance");
     }
@@ -94,15 +100,21 @@ class InwardMode extends NewsBase {
       throw new Error("Invalid modulus");
     }
 
-    super(modulus, palestineIndex);
+    super(modulus, pif, palestineIndex);
     this.diffusion = diffusionInstance;
     this.palestineIndex = palestineIndex;
     this.mod = modulus;
+    this.pif = pif;
   }
   
-  setModulo(mod) {
+  setModulo(mod=256) {
     this.mod = mod;
     this.diffusion.setModulo(mod);
+  }
+  
+  setPIF(pif="s") {
+    this.pif = pif;
+    this.diffusion.setPIF(pif);
   }
   
   setPalestineIndex(palestineIndex = 0){
@@ -163,7 +175,7 @@ class InwardMode extends NewsBase {
 /* *** *** *** *** *** *** *** */
 class RightwardMode extends NewsBase {
 
-  constructor(diffusionInstance, modulus = 256, palestineIndex = 0) {
+  constructor(diffusionInstance, modulus = 256, pif = "s", palestineIndex = 0) {
     if (!diffusionInstance || typeof diffusionInstance.diffuse !== "function") {
       throw new Error("Invalid diffusion instance");
     }
@@ -172,15 +184,21 @@ class RightwardMode extends NewsBase {
       throw new Error("Invalid modulus");
     }
 
-    super(modulus, palestineIndex);
+    super(modulus, pif, palestineIndex);
     this.diffusion = diffusionInstance;
     this.palestineIndex = palestineIndex;
     this.mod = modulus;
+    this.pif = pif;
   }
   
-  setModulo(mod) {
+  setModulo(mod=256) {
     this.mod = mod;
     this.diffusion.setModulo(mod);
+  }
+  
+  setPIF(pif="s") {
+    this.pif = pif;
+    this.diffusion.setPIF(pif);
   }
   
   setPalestineIndex(palestineIndex = 0){
@@ -241,7 +259,7 @@ if (n % 2 === 1) {
 /* *** *** *** *** *** *** *** */
 class RightwardReversedMode extends NewsBase {
 
-  constructor(diffusionInstance, modulus = 256, palestineIndex = 0) {
+  constructor(diffusionInstance, modulus = 256, pif = "s", palestineIndex = 0) {
     if (!diffusionInstance || typeof diffusionInstance.diffuse !== "function") {
       throw new Error("Invalid diffusion instance");
     }
@@ -250,15 +268,21 @@ class RightwardReversedMode extends NewsBase {
       throw new Error("Invalid modulus");
     }
 
-    super(modulus, palestineIndex);
+    super(modulus, pif, palestineIndex);
     this.diffusion = diffusionInstance;
     this.palestineIndex = palestineIndex;
     this.mod = modulus;
+    this.pif = pif;
   }
   
-  setModulo(mod) {
+  setModulo(mod=256) {
     this.mod = mod;
     this.diffusion.setModulo(mod);
+  }
+  
+  setPIF(pif="s") {
+    this.pif = pif;
+    this.diffusion.setPIF(pif);
   }
   
   setPalestineIndex(palestineIndex = 0){
@@ -318,7 +342,7 @@ class RightwardReversedMode extends NewsBase {
 /* *** *** *** *** *** *** *** */
 class LeftwardMode extends NewsBase {
 
-  constructor(diffusionInstance, modulus = 256, palestineIndex = 0) {
+  constructor(diffusionInstance, modulus = 256, pif = "s", palestineIndex = 0) {
     if (!diffusionInstance || typeof diffusionInstance.diffuse !== "function") {
       throw new Error("Invalid diffusion instance");
     }
@@ -327,15 +351,21 @@ class LeftwardMode extends NewsBase {
       throw new Error("Invalid modulus");
     }
 
-    super(modulus, palestineIndex);
+    super(modulus, pif, palestineIndex);
     this.diffusion = diffusionInstance;
     this.palestineIndex = palestineIndex;
     this.mod = modulus;
+    this.pif = pif;
   }
   
-  setModulo(mod) {
+  setModulo(mod=256) {
     this.mod = mod;
     this.diffusion.setModulo(mod);
+  }
+  
+  setPIF(pif="s") {
+    this.pif = pif;
+    this.diffusion.setPIF(pif);
   }
   
   setPalestineIndex(palestineIndex = 0){
@@ -394,7 +424,7 @@ class LeftwardMode extends NewsBase {
 /* *** *** *** *** *** *** *** */
 class LeftwardReversedMode extends NewsBase {
 
-  constructor(diffusionInstance, modulus = 256, palestineIndex = 0) {
+  constructor(diffusionInstance, modulus = 256, pif = "s", palestineIndex = 0) {
     if (!diffusionInstance || typeof diffusionInstance.diffuse !== "function") {
       throw new Error("Invalid diffusion instance");
     }
@@ -403,15 +433,21 @@ class LeftwardReversedMode extends NewsBase {
       throw new Error("Invalid modulus");
     }
 
-    super(modulus, palestineIndex);
+    super(modulus, pif, palestineIndex);
     this.diffusion = diffusionInstance;
     this.palestineIndex = palestineIndex;
     this.mod = modulus;
+    this.pif = pif;
   }
   
-  setModulo(mod) {
+  setModulo(mod=256) {
     this.mod = mod;
     this.diffusion.setModulo(mod);
+  }
+  
+  setPIF(pif="s") {
+    this.pif = pif;
+    this.diffusion.setPIF(pif);
   }
   
   setPalestineIndex(palestineIndex = 0){

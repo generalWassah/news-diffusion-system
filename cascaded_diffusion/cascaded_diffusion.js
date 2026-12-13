@@ -4,7 +4,7 @@ class CascadedDiffusion extends NewsBase {
 
   constructor(diffInstance, direc = 'fwd', modulus = 256, pif = 's', palestineIndex = 0) {
     
-    super(modulus, palestineIndex);
+    super(modulus, pif, palestineIndex);
     
     if (!diffInstance || typeof diffInstance.diffuse !== "function") {
       throw new Error("Invalid diffusion or mode instance");
